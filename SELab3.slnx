@@ -2,4 +2,5 @@
   <Project Path="Adapter/Adapter.csproj" />
   <Project Path="Bridge/Bridge.csproj" />
   <Project Path="Decorator/Decorator.csproj" />
+  <Project Path="Proxy/Proxy.csproj" />
 </Solution>
