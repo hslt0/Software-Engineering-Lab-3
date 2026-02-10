@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="Adapter/Adapter.csproj" />
+  <Project Path="Decorator/Decorator.csproj" />
 </Solution>
