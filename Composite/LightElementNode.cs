@@ -5,10 +5,8 @@ namespace Composite;
 public class LightElementNode(string tagName, string displayType, string closingType, List<string> cssClasses)
     : LightNode
 {
-    private string _displayType = displayType; // "block" or "inline"
-
-    // "single" or "paired"
-    private readonly List<LightNode> _children = new();
+    private readonly LightElementDefinition _definition = LightElementFactory.GetDefinition(tagName, displayType, closingType, cssClasses);
+    private readonly List<LightNode> _children = [];
 
     public void AddChild(LightNode node)
     {
@@ -19,7 +17,7 @@ public class LightElementNode(string tagName, string displayType, string closing
     {
         get
         {
-            StringBuilder sb = new StringBuilder();
+            var sb = new StringBuilder();
             foreach (var child in _children)
             {
                 sb.Append(child.OuterHTML);
@@ -32,23 +30,23 @@ public class LightElementNode(string tagName, string displayType, string closing
     {
         get
         {
-            StringBuilder sb = new StringBuilder();
-            sb.Append($"<{tagName}");
+            var sb = new StringBuilder();
+            sb.Append($"<{_definition.TagName}");
 
-            if (cssClasses.Count > 0)
+            if (_definition.CssClasses.Count > 0)
             {
-                sb.Append($" class=\"{string.Join(" ", cssClasses)}\"");
+                sb.Append($" class=\"{string.Join(" ", _definition.CssClasses)}\"");
             }
 
-            if (closingType == "single")
+            if (_definition.ClosingType == "single")
             {
                 sb.Append(" />");
             }
             else
             {
-                sb.Append(">");
+                sb.Append('>');
                 sb.Append(InnerHTML);
-                sb.Append($"</{tagName}>");
+                sb.Append($"</{_definition.TagName}>");
             }
 
             return sb.ToString();

@@ -3,6 +3,7 @@
   <Project Path="Bridge/Bridge.csproj" />
   <Project Path="Composite/Composite.csproj" />
   <Project Path="CompositeFirstTest/CompositeFirstTest.csproj" />
+  <Project Path="CompositeSecondTest/CompositeSecondTest.csproj" />
   <Project Path="Decorator/Decorator.csproj" />
   <Project Path="Proxy/Proxy.csproj" />
 </Solution>
